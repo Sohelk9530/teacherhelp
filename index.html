@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeacherPulse 3D — The Ultimate Educator Operating System & AI Suite</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Three.js for 3D graphics & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Canvas-Confetti for celebratory actions -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-dark">
+  <!-- Top Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- Background 3D Canvas Container -->
+  <div id="canvas-container" class="canvas-container">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="canvas-overlay-vignette"></div>
+  </div>
+
+  <!-- Spotlight Command Palette Modal (Ctrl/Cmd + K) -->
+  <div id="command-modal" class="modal-backdrop hidden">
+    <div class="command-palette">
+      <div class="command-search-header">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="command-input" placeholder="Search teacher tools, generators, rubrics, templates... (e.g., 'Lesson', 'Timer')" autocomplete="off" />
+        <span class="esc-badge">ESC</span>
+      </div>
+      <div class="command-results" id="command-results">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar glass-card">
+      <div class="nav-left">
+        <a href="#hero" class="brand-logo">
+          <div class="logo-3d-box">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Teacher<span class="highlight-pulse">Pulse</span></span>
+            <span class="brand-badge">3D PRO</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link"><i class="fa-solid fa-cubes-stacked"></i> Features</a>
+        <a href="#ai-suite" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Studio</a>
+        <a href="#classroom-tools" class="nav-link"><i class="fa-solid fa-toolbox"></i> Live Toolkit</a>
+        <a href="#vault" class="nav-link"><i class="fa-solid fa-folder-open"></i> Vault</a>
+        <a href="#community" class="nav-link"><i class="fa-solid fa-chalkboard-user"></i> Community</a>
+        <a href="#pricing" class="nav-link"><i class="fa-solid fa-crown"></i> Plans</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Quick Search Trigger -->
+        <button id="search-trigger-btn" class="quick-search-btn" title="Quick Search (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="search-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+        </button>
+
+        <!-- Sound FX Audio Toggle -->
+        <button id="sound-toggle-btn" class="icon-toggle-btn" title="Toggle Sound FX">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="icon-toggle-btn" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Teacher Quick Launch Modal Trigger -->
+        <a href="#ai-suite" class="btn-primary glow-button">
+          <span>Launch AI Studio</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">TeacherPulse Navigation</span>
+      <button id="drawer-close-btn" class="drawer-close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-links">
+      <a href="#features" class="drawer-link"><i class="fa-solid fa-cubes-stacked"></i> 3D Features</a>
+      <a href="#ai-suite" class="drawer-link"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Lesson Studio</a>
+      <a href="#classroom-tools" class="drawer-link"><i class="fa-solid fa-toolbox"></i> Interactive Tools</a>
+      <a href="#vault" class="drawer-link"><i class="fa-solid fa-folder-open"></i> Resource Vault</a>
+      <a href="#community" class="drawer-link"><i class="fa-solid fa-chalkboard-user"></i> Educator Network</a>
+      <a href="#pricing" class="drawer-link"><i class="fa-solid fa-crown"></i> Pro Plans</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <div class="hero-pill-badge animate-fade-in">
+            <span class="pill-dot"></span>
+            <span class="pill-text">Next-Gen 3D Teaching OS • Empowering 140,000+ Educators</span>
+          </div>
+
+          <h1 class="hero-title animate-title">
+            Empower Your Classroom With <span class="gradient-text text-glow">3D Intelligence</span> & Instant Prep.
+          </h1>
+
+          <p class="hero-subtitle">
+            Say goodbye to 10-hour planning Sundays. Generate standards-aligned lesson plans, rubrics, interactive quizzes, seating maps, and dynamic timers in seconds with immersive 3D teacher tools.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#ai-suite" class="btn-primary btn-xl glow-button">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Try Lesson AI Free</span>
+            </a>
+            <a href="#classroom-tools" class="btn-secondary btn-xl glass-hover">
+              <i class="fa-solid fa-play"></i>
+              <span>Explore Interactive Suite</span>
+            </a>
+          </div>
+
+          <!-- Hero Metrics / Social Proof -->
+          <div class="hero-metrics glass-card">
+            <div class="metric-item">
+              <span class="metric-number" data-target="92">0</span><span class="metric-suffix">%</span>
+              <span class="metric-label">Prep Time Reduced</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-number" data-target="350">0</span><span class="metric-suffix">K+</span>
+              <span class="metric-label">Lessons Generated</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-number" data-target="4.9">0.0</span><span class="metric-suffix"><i class="fa-solid fa-star text-gold"></i></span>
+              <span class="metric-label">Teacher Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Interactive Stage Preview Card -->
+        <div class="hero-stage-card-wrapper">
+          <div class="hero-3d-card tilt-element">
+            <div class="card-glass-glow"></div>
+            <div class="card-header-bar">
+              <div class="dots-group">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="badge-live"><i class="fa-solid fa-circle live-dot"></i> 3D Real-time Workspace</div>
+              <div class="stage-controls">
+                <button class="stage-btn" id="rotate-object-btn" title="Cycle 3D Models">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+                <button class="stage-btn" id="light-toggle-btn" title="Toggle 3D Lighting Effect">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Canvas Notice -->
+            <div class="stage-instruction">
+              <i class="fa-solid fa-hand-pointer"></i> Drag to rotate 3D elements • Scroll to zoom
+            </div>
+
+            <!-- Floating 3D Micro Widgets -->
+            <div class="floating-widget widget-1">
+              <div class="widget-icon"><i class="fa-solid fa-brain"></i></div>
+              <div class="widget-info">
+                <strong>Curriculum AI</strong>
+                <span>Common Core Ready</span>
+              </div>
+              <span class="widget-tag">Active</span>
+            </div>
+
+            <div class="floating-widget widget-2">
+              <div class="widget-icon clock-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="widget-info">
+                <strong>Live Focus Bell</strong>
+                <span id="hero-timer-display">25:00</span>
+              </div>
+              <span class="widget-status"><i class="fa-solid fa-circle"></i> Sync</span>
+            </div>
+
+            <div class="floating-widget widget-3">
+              <div class="widget-icon grade-icon"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="widget-info">
+                <strong>Mastery Index</strong>
+                <span>+18.4% Retention</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPONSOR & INTEGRATIONS STRIP -->
+    <section class="partners-strip">
+      <div class="container">
+        <p class="partners-title">SEAMLESSLY INTEGRATED WITH TOP CLASSROOM ECOSYSTEMS</p>
+        <div class="partners-grid">
+          <div class="partner-badge"><i class="fa-brands fa-google"></i> Google Classroom</div>
+          <div class="partner-badge"><i class="fa-brands fa-microsoft"></i> Microsoft Teams Edu</div>
+          <div class="partner-badge"><i class="fa-solid fa-book-open"></i> Canvas LMS</div>
+          <div class="partner-badge"><i class="fa-solid fa-school"></i> Schoology</div>
+          <div class="partner-badge"><i class="fa-solid fa-apple"></i> Apple Schoolwork</div>
+          <div class="partner-badge"><i class="fa-solid fa-shapes"></i> Moodle</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE 3D VALUE PILLARS (3D TILT CARDS) -->
+    <section id="features" class="section features-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-microchip"></i> ARCHITECTURE</span>
+          <h2 class="section-title">Built by Educators, Powered by <span class="gradient-text">Spatial 3D Design</span></h2>
+          <p class="section-desc">Experience a frictionless pedagogical command center engineered to eliminate administrative burnout.</p>
+        </div>
+
+        <div class="cards-grid-3d">
+          <!-- Card 1 -->
+          <div class="tilt-card glass-card" data-tilt>
+            <div class="card-icon-wrapper icon-gradient-blue">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>Cognitive AI Assistance</h3>
+            <p>Generate highly differentiated 5E lesson plans, multi-tiered IEP accommodations, and assessment rubrics in seconds.</p>
+            <ul class="feature-bullets">
+              <li><i class="fa-solid fa-check"></i> Bloom's Taxonomy automatic balancing</li>
+              <li><i class="fa-solid fa-check"></i> Multilingual translation for ELL students</li>
+              <li><i class="fa-solid fa-check"></i> Standard alignment (CCSS, NGSS, IB, CBSE)</li>
+            </ul>
+            <div class="card-footer-glow"></div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="tilt-card glass-card" data-tilt>
+            <div class="card-icon-wrapper icon-gradient-purple">
+              <i class="fa-solid fa-cubes"></i>
+            </div>
+            <h3>Dynamic Spatial 3D Tools</h3>
+            <p>Interactive 3D geometry manipulators, atomic orbital visualizers, and seating charts designed for spatial memory retention.</p>
+            <ul class="feature-bullets">
+              <li><i class="fa-solid fa-check"></i> Interactive 3D seating chart arranger</li>
+              <li><i class="fa-solid fa-check"></i> Visual science & math manipulatives</li>
+              <li><i class="fa-solid fa-check"></i> Full-screen digital whiteboard projection</li>
+            </ul>
+            <div class="card-footer-glow"></div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="tilt-card glass-card" data-tilt>
+            <div class="card-icon-wrapper icon-gradient-amber">
+              <i class="fa-solid fa-stopwatch-20"></i>
+            </div>
+            <h3>Classroom Management Pulse</h3>
+            <p>Gamified timers, automated noise meter simulations, group randomizers, and bell work ready with one tap on your display.</p>
+            <ul class="feature-bullets">
+              <li><i class="fa-solid fa-check"></i> Sound chime bell system with ambient music</li>
+              <li><i class="fa-solid fa-check"></i> Smart group generator & team wheel</li>
+              <li><i class="fa-solid fa-check"></i> Quick behavior praise & digital reward badges</li>
+            </ul>
+            <div class="card-footer-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE AI LESSON & RUBRIC STUDIO -->
+    <section id="ai-suite" class="section ai-studio-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-wand-magic-sparkles"></i> LIVE SIMULATOR</span>
+          <h2 class="section-title">AI Teacher Studio: <span class="gradient-text">Instant Generator</span></h2>
+          <p class="section-desc">Test our production AI generator directly in your browser. Choose your subject, customize parameters, and generate high-grade curriculum.</p>
+        </div>
+
+        <div class="ai-studio-wrapper glass-card">
+          <!-- Studio Tabs -->
+          <div class="studio-tab-header">
+            <button class="studio-tab active" data-tab="tab-lesson">
+              <i class="fa-solid fa-book-bookmark"></i> 5E Lesson Plan
+            </button>
+            <button class="studio-tab" data-tab="tab-rubric">
+              <i class="fa-solid fa-table-cells"></i> Analytic Rubric
+            </button>
+            <button class="studio-tab" data-tab="tab-parent">
+              <i class="fa-solid fa-envelope-open-text"></i> Parent Communicator
+            </button>
+            <button class="studio-tab" data-tab="tab-quiz">
+              <i class="fa-solid fa-circle-question"></i> Instant Quiz Generator
+            </button>
+          </div>
+
+          <!-- Content Panes -->
+          <div class="studio-body">
+            <!-- PANE 1: LESSON PLAN -->
+            <div class="studio-pane active" id="tab-lesson">
+              <div class="studio-grid">
+                <!-- Controls Form -->
+                <div class="studio-form-panel">
+                  <h4 class="panel-heading"><i class="fa-solid fa-sliders"></i> Curriculum Parameters</h4>
+                  
+                  <div class="form-group">
+                    <label>Target Grade / Key Stage</label>
+                    <select id="lesson-grade" class="custom-select">
+                      <option value="Elementary (Grade 3-5)">Elementary (Grade 3-5)</option>
+                      <option value="Middle School (Grade 6-8)" selected>Middle School (Grade 6-8)</option>
+                      <option value="High School (Grade 9-12)">High School (Grade 9-12)</option>
+                      <option value="Higher Education / College">Higher Education / College</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Subject & Discipline</label>
+                    <select id="lesson-subject" class="custom-select">
+                      <option value="Science (Biology / Physics / Chem)">Science (Biology / Physics / Chem)</option>
+                      <option value="Mathematics & Statistics" selected>Mathematics & Statistics</option>
+                      <option value="English Language Arts & Literature">English Language Arts & Literature</option>
+                      <option value="World History & Social Studies">World History & Social Studies</option>
+                      <option value="Computer Science & STEM">Computer Science & STEM</option>
+                      <option value="Visual Arts & Music">Visual Arts & Music</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Lesson Topic / Essential Question</label>
+                    <input type="text" id="lesson-topic" class="custom-input" value="Pythagorean Theorem & Real-World Distance Navigation" placeholder="e.g. Photosynthesis and Calvin Cycle" />
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label>Duration</label>
+                      <select id="lesson-duration" class="custom-select">
+                        <option value="45 minutes">45 minutes</option>
+                        <option value="60 minutes" selected>60 minutes</option>
+                        <option value="90 minutes block">90 minutes block</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Pedagogical Model</label>
+                      <select id="lesson-pedagogy" class="custom-select">
+                        <option value="5E Inquiry Cycle">5E Inquiry Cycle</option>
+                        <option value="Universal Design for Learning (UDL)">Universal Design (UDL)</option>
+                        <option value="Project-Based Learning">Project-Based Learning</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button id="btn-generate-lesson" class="btn-primary w-full glow-button mt-3">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Generate Structured Lesson</span>
+                  </button>
+                </div>
+
+                <!-- Live Preview Result Output -->
+                <div class="studio-output-panel">
+                  <div class="output-header">
+                    <div class="output-title">
+                      <i class="fa-solid fa-file-signature text-cyan"></i>
+                      <span>Output Preview</span>
+                      <span class="badge-status-pill" id="lesson-status-pill">Ready to Generate</span>
+                    </div>
+                    <div class="output-actions">
+                      <button id="copy-lesson-btn" class="output-icon-btn" title="Copy to Clipboard">
+                        <i class="fa-regular fa-copy"></i>
+                      </button>
+                      <button id="print-lesson-btn" class="output-icon-btn" title="Print / Save PDF">
+                        <i class="fa-solid fa-print"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="output-content-area" id="lesson-output-container">
+                    <div class="empty-state">
+                      <i class="fa-solid fa-wand-magic-sparkles text-accent"></i>
+                      <p>Click "Generate Structured Lesson" to synthesize a complete 5E lesson plan with objectives, hook, guided practice, accommodations, and formative exit tickets.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 2: RUBRIC MAKER -->
+            <div class="studio-pane" id="tab-rubric">
+              <div class="studio-grid">
+                <div class="studio-form-panel">
+                  <h4 class="panel-heading"><i class="fa-solid fa-table"></i> Rubric Parameters</h4>
+                  <div class="form-group">
+                    <label>Assignment Title</label>
+                    <input type="text" id="rubric-assignment" class="custom-input" value="Scientific Inquiry & Solar System Model Project" />
+                  </div>
+                  <div class="form-group">
+                    <label>Scale Levels</label>
+                    <select id="rubric-scale" class="custom-select">
+                      <option value="4-Level (Exemplary, Proficient, Developing, Beginning)">4-Level (Exemplary to Beginning)</option>
+                      <option value="3-Level (Mastery, Approaching, Novice)">3-Level (Mastery, Approaching, Novice)</option>
+                      <option value="Point-Based (100 pts system)">Point-Based (100 pts system)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Evaluation Criteria Focus</label>
+                    <div class="checkbox-pill-group">
+                      <label class="pill-checkbox"><input type="checkbox" checked value="Content Accuracy"> Content Accuracy</label>
+                      <label class="pill-checkbox"><input type="checkbox" checked value="Critical Thinking"> Critical Thinking</label>
+                      <label class="pill-checkbox"><input type="checkbox" checked value="Creative Presentation"> Creative Presentation</label>
+                      <label class="pill-checkbox"><input type="checkbox" checked value="Technical Execution"> Technical Execution</label>
+                    </div>
+                  </div>
+                  <button id="btn-generate-rubric" class="btn-primary w-full glow-button mt-3">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Generate Analytic Rubric</span>
+                  </button>
+                </div>
+
+                <div class="studio-output-panel">
+                  <div class="output-header">
+                    <div class="output-title">
+                      <i class="fa-solid fa-table text-cyan"></i>
+                      <span>Rubric Grid</span>
+                    </div>
+                    <div class="output-actions">
+                      <button id="copy-rubric-btn" class="output-icon-btn" title="Copy Table"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="output-content-area" id="rubric-output-container">
+                    <div class="empty-state">
+                      <i class="fa-solid fa-table-cells text-accent"></i>
+                      <p>Generate clean, standards-aligned scoring matrices in 1-click. Ready to export directly to Google Classroom or print for grading.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 3: PARENT COMMUNICATOR -->
+            <div class="studio-pane" id="tab-parent">
+              <div class="studio-grid">
+                <div class="studio-form-panel">
+                  <h4 class="panel-heading"><i class="fa-solid fa-comments"></i> Parent Communication Composer</h4>
+                  <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="parent-student-name" class="custom-input" value="Alex Rivera" />
+                  </div>
+                  <div class="form-group">
+                    <label>Purpose of Communication</label>
+                    <select id="parent-reason" class="custom-select">
+                      <option value="Academic Praise & Outstanding Milestone">Academic Praise & Outstanding Milestone</option>
+                      <option value="Missing Assignments & Support Plan">Missing Assignments & Support Plan</option>
+                      <option value="Behavioral Concern & Collaboration Request">Behavioral Concern & Collaboration Request</option>
+                      <option value="Upcoming Parent-Teacher Conference Invite">Upcoming Conference Invite</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Tone</label>
+                    <select id="parent-tone" class="custom-select">
+                      <option value="Warm, Encouraging & Supportive">Warm, Encouraging & Supportive</option>
+                      <option value="Professional & Direct">Professional & Direct</option>
+                      <option value="Urgent & Action-Oriented">Urgent & Action-Oriented</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Specific Notes / Details</label>
+                    <textarea id="parent-notes" class="custom-textarea" rows="2" placeholder="e.g. Alex showed exceptional leadership in physics lab today...">Alex scored 98% on the unit test and mentored two struggling peers during workshop.</textarea>
+                  </div>
+                  <button id="btn-generate-parent" class="btn-primary w-full glow-button mt-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Draft Empathetic Email</span>
+                  </button>
+                </div>
+
+                <div class="studio-output-panel">
+                  <div class="output-header">
+                    <div class="output-title">
+                      <i class="fa-solid fa-envelope text-cyan"></i>
+                      <span>Formatted Draft</span>
+                    </div>
+                    <div class="output-actions">
+                      <button id="copy-parent-btn" class="output-icon-btn" title="Copy Email"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="output-content-area" id="parent-output-container">
+                    <div class="empty-state">
+                      <i class="fa-solid fa-envelope-open-text text-accent"></i>
+                      <p>Draft balanced, diplomatic, and constructive messages to guardians in seconds. No more agonizing over exact wording.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 4: INSTANT QUIZ GENERATOR -->
+            <div class="studio-pane" id="tab-quiz">
+              <div class="studio-grid">
+                <div class="studio-form-panel">
+                  <h4 class="panel-heading"><i class="fa-solid fa-list-check"></i> Formative Quiz Builder</h4>
+                  <div class="form-group">
+                    <label>Subject / Topic</label>
+                    <input type="text" id="quiz-topic" class="custom-input" value="Cellular Respiration vs Photosynthesis" />
+                  </div>
+                  <div class="form-group">
+                    <label>Question Type</label>
+                    <select id="quiz-type" class="custom-select">
+                      <option value="Multiple Choice (with Explanation Keys)">Multiple Choice (with Answer Keys)</option>
+                      <option value="Short Answer & Higher-Order Prompts">Short Answer & Higher-Order Prompts</option>
+                      <option value="True / False with Justification">True / False with Justification</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Number of Questions</label>
+                    <select id="quiz-count" class="custom-select">
+                      <option value="3 Quick Exit-Ticket Questions">3 Quick Exit-Ticket Questions</option>
+                      <option value="5 Comprehensive Questions" selected>5 Comprehensive Questions</option>
+                      <option value="10 Mastery Exam Questions">10 Mastery Exam Questions</option>
+                    </select>
+                  </div>
+                  <button id="btn-generate-quiz" class="btn-primary w-full glow-button mt-3">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                    <span>Generate Quiz & Answer Key</span>
+                  </button>
+                </div>
+
+                <div class="studio-output-panel">
+                  <div class="output-header">
+                    <div class="output-title">
+                      <i class="fa-solid fa-clipboard-check text-cyan"></i>
+                      <span>Quiz Sheet</span>
+                    </div>
+                    <div class="output-actions">
+                      <button id="copy-quiz-btn" class="output-icon-btn" title="Copy Quiz"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                  </div>
+                  <div class="output-content-area" id="quiz-output-container">
+                    <div class="empty-state">
+                      <i class="fa-solid fa-circle-question text-accent"></i>
+                      <p>Generate formative assessments with answer justifications for immediate classroom check-ins.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CLASSROOM UTILITY SUITE -->
+    <section id="classroom-tools" class="section tools-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-chalkboard"></i> TEACHER COCKPIT</span>
+          <h2 class="section-title">Live Classroom <span class="gradient-text">Interactive Utilities</span></h2>
+          <p class="section-desc">Practical, real-time widgets ready to project directly to your smartboard or interactive screen.</p>
+        </div>
+
+        <div class="tools-layout-grid">
+          <!-- WIDGET 1: FOCUS TIMER & CHIME BELL -->
+          <div class="tool-card glass-card">
+            <div class="tool-card-header">
+              <div class="tool-badge"><i class="fa-solid fa-stopwatch"></i> Focus & Activity Timer</div>
+              <div class="timer-mode-selector">
+                <button class="timer-mode-pill active" data-time="300">5m Sprint</button>
+                <button class="timer-mode-pill" data-time="900">15m Task</button>
+                <button class="timer-mode-pill" data-time="1500">25m Pomodoro</button>
+                <button class="timer-mode-pill" data-time="60">1m Bell</button>
+              </div>
+            </div>
+
+            <div class="timer-display-area">
+              <div class="circular-progress-wrap">
+                <svg class="progress-ring" width="220" height="220">
+                  <circle class="progress-ring-bg" stroke-width="8" cx="110" cy="110" r="95"></circle>
+                  <circle id="timer-progress-bar" class="progress-ring-circle" stroke-width="8" cx="110" cy="110" r="95"></circle>
+                </svg>
+                <div class="timer-center-text">
+                  <span id="main-timer-digits" class="timer-digits">05:00</span>
+                  <span id="timer-status-caption" class="timer-caption">Ready for Work</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button id="timer-start-btn" class="btn-action-primary"><i class="fa-solid fa-play"></i> Start</button>
+              <button id="timer-pause-btn" class="btn-action-secondary"><i class="fa-solid fa-pause"></i> Pause</button>
+              <button id="timer-reset-btn" class="btn-action-ghost"><i class="fa-solid fa-arrow-rotate-left"></i> Reset</button>
+              <button id="timer-chime-test" class="btn-action-ghost" title="Test School Chime Bell"><i class="fa-solid fa-bell"></i> Chime</button>
+            </div>
+          </div>
+
+          <!-- WIDGET 2: RANDOM STUDENT PICKER & GROUP MAKER -->
+          <div class="tool-card glass-card">
+            <div class="tool-card-header">
+              <div class="tool-badge"><i class="fa-solid fa-dice"></i> Fair Randomizer & Group Creator</div>
+              <span class="roster-count" id="roster-count-badge">8 Students</span>
+            </div>
+
+            <div class="randomizer-area">
+              <div class="winner-spotlight" id="winner-spotlight">
+                <span class="spotlight-title">Selected Student</span>
+                <div class="spotlight-name" id="chosen-student-name">Tap Pick Below</div>
+              </div>
+
+              <!-- Student Roster Quick Chips -->
+              <div class="roster-chips-container" id="roster-chips">
+                <!-- Populated via JS -->
+              </div>
+
+              <div class="roster-add-bar">
+                <input type="text" id="new-student-input" placeholder="Add student name..." class="custom-input sm" />
+                <button id="add-student-btn" class="btn-secondary sm"><i class="fa-solid fa-plus"></i></button>
+              </div>
+
+              <div class="randomizer-btn-row">
+                <button id="pick-student-btn" class="btn-primary glow-button flex-1">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Pick Random Student
+                </button>
+                <button id="make-groups-btn" class="btn-secondary flex-1">
+                  <i class="fa-solid fa-people-group"></i> Split into Pairs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WIDGET 3: 3D SEATING CHART & ATTENDANCE TRACKER -->
+          <div class="tool-card glass-card col-span-full">
+            <div class="tool-card-header">
+              <div class="tool-badge"><i class="fa-solid fa-chair"></i> Spatial Interactive Seating Matrix & Attendance</div>
+              <div class="attendance-summary">
+                <span class="stat-tag present"><i class="fa-solid fa-circle-check"></i> Present: <strong id="present-count">6</strong></span>
+                <span class="stat-tag absent"><i class="fa-solid fa-circle-xmark"></i> Absent: <strong id="absent-count">0</strong></span>
+                <button id="shuffle-seats-btn" class="btn-action-ghost sm"><i class="fa-solid fa-shuffle"></i> Shuffle Seating</button>
+              </div>
+            </div>
+
+            <div class="seating-instruction">
+              <i class="fa-solid fa-lightbulb text-gold"></i> Click student desks to toggle attendance status: <span class="badge-present">Present</span> / <span class="badge-absent">Absent</span>.
+            </div>
+
+            <!-- Virtual Classroom Layout Grid -->
+            <div class="classroom-grid-matrix" id="seating-matrix">
+              <!-- Desks dynamically rendered via JS -->
+            </div>
+            
+            <div class="teacher-lectern-bar">
+              <div class="lectern-line"></div>
+              <span class="lectern-label"><i class="fa-solid fa-chalkboard-user"></i> SMARTBOARD & TEACHER DESK</span>
+              <div class="lectern-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURATED RESOURCE VAULT -->
+    <section id="vault" class="section vault-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-box-archive"></i> REPOSITORY</span>
+          <h2 class="section-title">Verified Educator <span class="gradient-text">Resource Vault</span></h2>
+          <p class="section-desc">Download customizable frameworks, printable graphic organizers, and syllabus blueprints.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="vault-filter-bar">
+          <button class="vault-filter-btn active" data-filter="all">All Disciplines</button>
+          <button class="vault-filter-btn" data-filter="stem">STEM & Math</button>
+          <button class="vault-filter-btn" data-filter="humanities">Humanities & ELA</button>
+          <button class="vault-filter-btn" data-filter="management">Class Management</button>
+          <button class="vault-filter-btn" data-filter="special-ed">IEP & Special Ed</button>
+        </div>
+
+        <!-- Resources Cards Grid -->
+        <div class="resources-grid" id="resources-grid">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER VOICES & TESTIMONIALS (3D PERSPECTIVE) -->
+    <section id="community" class="section community-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-heart"></i> REVIEWS</span>
+          <h2 class="section-title">Loved by Over <span class="gradient-text">140,000+ Educators</span></h2>
+          <p class="section-desc">Hear how TeacherPulse 3D has revitalized daily classroom joy and reclaimed personal evenings.</p>
+        </div>
+
+        <div class="testimonials-3d-grid">
+          <!-- Review 1 -->
+          <div class="testi-card glass-card">
+            <div class="testi-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-body">"I was spending 14 hours every single weekend writing multi-tiered differentiated lesson plans for my 8th-grade science classes. TeacherPulse cuts my planning to under 25 minutes with deeper inquiry-based questions than I could produce exhausted on a Sunday night."</p>
+            <div class="testi-author">
+              <div class="author-avatar avatar-1"><i class="fa-solid fa-atom"></i></div>
+              <div class="author-info">
+                <h4>Dr. Marcus Vance</h4>
+                <span>8th Grade STEM Lead, Chicago Public Schools</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="testi-card glass-card">
+            <div class="testi-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-body">"The interactive 3D tools on our smartboard completely transformed student engagement. The seating visualizer, fair group randomizer, and the parent email composer are simply indispensable. My principal was blown away during my formal observation."</p>
+            <div class="testi-author">
+              <div class="author-avatar avatar-2"><i class="fa-solid fa-pen-nib"></i></div>
+              <div class="author-info">
+                <h4>Elena Rostova</h4>
+                <span>AP English & Literature, Austin ISD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="testi-card glass-card">
+            <div class="testi-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-body">"For special education teachers who must balance 28 IEP accommodations, the instant scaffolding generator is pure magic. It suggests concrete tier-1 and tier-2 interventions that are scientifically grounded. Worth ten times the subscription."</p>
+            <div class="testi-author">
+              <div class="author-avatar avatar-3"><i class="fa-solid fa-shapes"></i></div>
+              <div class="author-info">
+                <h4>David Chen</h4>
+                <span>Inclusion Specialist, Seattle Schools</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & ACCESSIBILITY SECTION -->
+    <section id="pricing" class="section pricing-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-tag"></i> ACCESSIBLE FOR ALL TEACHERS</span>
+          <h2 class="section-title">Transparent Plans, <span class="gradient-text">Zero Administrative Hassle</span></h2>
+          <p class="section-desc">Always free for individual classroom basics. Upgrade for unlimited AI synthesis and school-wide sync.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Plan -->
+          <div class="pricing-card glass-card">
+            <div class="pricing-badge">Free Forever</div>
+            <h3 class="tier-name">Classroom Starter</h3>
+            <p class="tier-desc">Essential tools for individual classroom daily management.</p>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">0</span><span class="period">/month</span>
+            </div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-check text-green"></i> 10 AI Lesson Plans / month</li>
+              <li><i class="fa-solid fa-check text-green"></i> Live Focus Timer & Chime bell</li>
+              <li><i class="fa-solid fa-check text-green"></i> Random Student Picker</li>
+              <li><i class="fa-solid fa-check text-green"></i> Basic Seating Matrix</li>
+              <li><i class="fa-solid fa-check text-green"></i> 50+ Downloadable Vault Resources</li>
+            </ul>
+            <button class="btn-secondary w-full" onclick="alert('Starter Plan is active! Explore all tools on this page.')">Get Started Free</button>
+          </div>
+
+          <!-- Educator Pro Plan -->
+          <div class="pricing-card glass-card popular-card">
+            <div class="popular-ribbon">MOST POPULAR</div>
+            <div class="pricing-badge badge-pro">Educator Pro</div>
+            <h3 class="tier-name">Master Teacher</h3>
+            <p class="tier-desc">Unlimited AI generations, IEP customizer, and export to Google / Canvas.</p>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">8</span><span class="period">/month</span>
+            </div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-check text-cyan"></i> <strong>Unlimited</strong> AI Lesson & Rubric Generations</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Full 3D Interactive Whiteboard mode</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Parent Email Synthesizer with Tone Control</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> 1-Click Export to Google Classroom & Canvas</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Gradebook CSV import & export</li>
+              <li><i class="fa-solid fa-check text-cyan"></i> Priority 24/7 Teacher Hotline Support</li>
+            </ul>
+            <button class="btn-primary w-full glow-button" id="btn-pro-checkout">
+              <span>Start 30-Day Free Pro Trial</span>
+            </button>
+          </div>
+
+          <!-- District / School Plan -->
+          <div class="pricing-card glass-card">
+            <div class="pricing-badge">Schools & Districts</div>
+            <h3 class="tier-name">District Campus</h3>
+            <p class="tier-desc">Institutional license with SSO, roster sync, and curriculum analytics.</p>
+            <div class="tier-price">
+              <span class="currency">$</span><span class="amount">4</span><span class="period">/teacher/mo</span>
+            </div>
+            <ul class="tier-features">
+              <li><i class="fa-solid fa-check text-green"></i> All Master Teacher Pro features</li>
+              <li><i class="fa-solid fa-check text-green"></i> Clever & ClassLink SSO Roster Sync</li>
+              <li><i class="fa-solid fa-check text-green"></i> Department-wide shared lesson repositories</li>
+              <li><i class="fa-solid fa-check text-green"></i> Admin usage & curriculum alignment analytics</li>
+              <li><i class="fa-solid fa-check text-green"></i> Dedicated Professional Development Webinar</li>
+            </ul>
+            <button class="btn-secondary w-full" onclick="alert('Thank you! Our District Partnership Specialist will contact you at school.')">Request School Quote</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section faq-section">
+      <div class="container max-w-4xl">
+        <div class="section-header text-center">
+          <span class="section-subtitle"><i class="fa-solid fa-circle-question"></i> COMMON QUESTIONS</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-accordion" id="faq-accordion">
+          <div class="faq-item glass-card active">
+            <button class="faq-question">
+              <span>Can I align generated lesson plans with state and national standards?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! TeacherPulse natively supports Common Core State Standards (CCSS), Next Generation Science Standards (NGSS), International Baccalaureate (IB), TEKS, CBSE, and UK National Curriculum guidelines. You can specify standards in your prompt or dropdowns.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>Can I use this offline in my classroom when school Wi-Fi is spotty?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. The interactive tools including the Seating Chart, Student Randomizer, Focus Timers, and previously saved Lesson Plans operate fully in-browser with offline caching.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>Is student personal data protected and FERPA/COPPA compliant?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Strictly. We adhere to zero-data retention policies for student rosters. All student first names remain purely in your local browser session and are never sold or used to train third-party machine learning models.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>Can I export lesson plans to Microsoft Word or Google Docs?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Our 1-click Copy button copies clean, markdown-friendly structured text directly to your clipboard, and the Print/PDF button automatically opens a print-formatted view ready to save as PDF.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION BANNER -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner-card glass-card">
+          <div class="cta-banner-glow"></div>
+          <div class="cta-text">
+            <h2>Reclaim Your Evenings. Inspire Your Students.</h2>
+            <p>Join over 140,000 educators experiencing the future of teaching today.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="#ai-suite" class="btn-primary btn-xl glow-button">
+              <i class="fa-solid fa-rocket"></i> Launch Free AI Studio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-wrapper">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-3d-box sm">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="brand-title">Teacher<span class="highlight-pulse">Pulse</span></span>
+          </div>
+          <p class="footer-about">
+            The next-generation spatial 3D command center and AI copilot for educators worldwide. Designed with passion to bring balance back to teaching.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>AI Tools</h4>
+          <ul>
+            <li><a href="#ai-suite">5E Lesson Synthesizer</a></li>
+            <li><a href="#ai-suite">Analytic Rubric Builder</a></li>
+            <li><a href="#ai-suite">Parent Email Composer</a></li>
+            <li><a href="#ai-suite">Formative Quiz Maker</a></li>
+            <li><a href="#ai-suite">IEP Modification Engine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Classroom Suite</h4>
+          <ul>
+            <li><a href="#classroom-tools">Focus Chime Timer</a></li>
+            <li><a href="#classroom-tools">Fair Student Randomizer</a></li>
+            <li><a href="#classroom-tools">3D Seating Matrix</a></li>
+            <li><a href="#vault">Printable Organizers</a></li>
+            <li><a href="#vault">Curriculum Vault</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Educator Network</h4>
+          <ul>
+            <li><a href="#community">Teacher Community</a></li>
+            <li><a href="#pricing">School & District Licenses</a></li>
+            <li><a href="#features">FERPA & Privacy Pledge</a></li>
+            <li><a href="#features">Accessibility (WCAG 2.1)</a></li>
+            <li><a href="#pricing">Grants & Funding Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2025</span> TeacherPulse 3D Systems. Made with <i class="fa-solid fa-heart text-red"></i> for dedicated teachers everywhere.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Security Standards</a>
+          <a href="#">System Status</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Resource Preview Modal -->
+  <div id="resource-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 id="modal-res-title"><i class="fa-solid fa-file-lines text-cyan"></i> Resource Detail</h3>
+        <button id="modal-res-close" class="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-res-body">
+        <!-- Filled via JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="modal-preview-close-btn">Close</button>
+        <button class="btn-primary" id="modal-download-btn"><i class="fa-solid fa-download"></i> Download Resource</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
